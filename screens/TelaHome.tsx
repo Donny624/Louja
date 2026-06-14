@@ -49,7 +49,8 @@ export default function TelaHome({ aoSelecionarProduto }: any) {
         numColumns={2}
         contentContainerStyle={{ paddingTop: 20 }}
         columnWrapperStyle={{ justifyContent: 'space-between', paddingHorizontal: 16 }}
-        ListHeaderComponent={() => (
+        
+        ListHeaderComponent={
           <View>
             <View style={{ 
               flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', 
@@ -100,7 +101,7 @@ export default function TelaHome({ aoSelecionarProduto }: any) {
               ))}
             </View>
           </View>
-        )}
+        }
         renderItem={({ item }) => (
           <TouchableOpacity 
             style={[styles.produtoCard, { backgroundColor: colors.tabBar }]} 
