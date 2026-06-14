@@ -1,4 +1,5 @@
 import * as SQLite from 'expo-sqlite';
+import { Image } from 'react-native';
 
 export interface Produto {
   id: string;
@@ -44,32 +45,53 @@ const productService = {
         senha TEXT NOT NULL
       );
     `);
-
-    try {
-      const colunas = db.getAllSync<{ name: string }>('PRAGMA table_info(carrinho)');
-      if (!colunas.some(col => col.name === 'usuario_email')) {
-        db.execSync('ALTER TABLE carrinho ADD COLUMN usuario_email TEXT DEFAULT "convidado@filfil.com"');
-      }
-    } catch (e) { console.error("Erro na migração:", e); }
-
-    const count = db.getFirstSync<{ count: number }>('SELECT COUNT(*) as count FROM produtos')?.count || 0;
     
-    if (count === 0) {
-      const produtosPadrao = [
-        ['1', 'Vestido Midi Canelado', 189.90, 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500', 'Vestidos', 'Vestido elegante e confortável.'],
-        ['2', 'Regata Silk Mindset', 69.90, 'https://unsplash.com/pt-br/fotografias/fotos-em-tons-de-cinza-de-cinco-camisolas-fSN3Q_imqrA', 'Blusas & Tops', 'Regata essencial para o dia a dia.'],
-        ['3', 'Calça Alfaiataria', 219.90, 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500', 'Alfaiataria', 'Calça com corte impecável.'],
-        ['4', 'Jaqueta Jeans', 259.90, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500', 'Jeans', 'Jaqueta clássica e durável.'],
-        ['5', 'Bolsa Couro', 159.00, 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500', 'Acessórios', 'Bolsa elegante em couro sintético.']
-      ];
+    // Executa o seed inicial
+    await this.seedProdutos();
+  },
 
-      produtosPadrao.forEach(p => {
-        db.runSync(
-          'INSERT OR REPLACE INTO produtos (id, nome, preco, imagem, categoria, descricao) VALUES (?, ?, ?, ?, ?, ?)',
-          p
-        );
-      });
-    }
+  async seedProdutos() {
+    const produtosPadrao = [
+      [
+        '1', 
+        'Vestido', 
+        189.90, 
+        Image.resolveAssetSource(require('../imagem/produto/vestido.jpg')).uri, 
+        'Vestidos', 
+        'Vestido elegante.'
+      ],
+      [
+        '2', 
+        'Regata', 
+        69.90, 
+        Image.resolveAssetSource(require('../imagem/produto/Regata.jpg')).uri, 
+        'Blusas & Tops', 
+        'Regata essencial.'
+      ],
+      [
+        '3', 
+        'Short Jeans', 
+        219.90, 
+        Image.resolveAssetSource(require('../imagem/produto/shortsJeans.jpg')).uri, 
+        'Jeans', 
+        'Jeans confortáveis.'
+      ],
+      [
+        '4', 
+        'Bolsa', 
+        159.00, 
+        Image.resolveAssetSource(require('../imagem/produto/bolsa.jpg')).uri, 
+        'Acessórios', 
+        'Bolsa elegante.'
+      ]
+    ];
+
+    produtosPadrao.forEach(p => {
+      db.runSync(
+        'INSERT OR REPLACE INTO produtos (id, nome, preco, imagem, categoria, descricao) VALUES (?, ?, ?, ?, ?, ?)',
+        p
+      );
+    });
   },
 
   async buscarProdutos(): Promise<Produto[]> {

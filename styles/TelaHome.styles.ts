@@ -1,4 +1,4 @@
-import { StyleSheet, Platform, StatusBar, Dimensions } from 'react-native';
+import { StyleSheet, Platform, Dimensions } from 'react-native';
 
 const { width } = Dimensions.get('window');
 const larguraProduto = (width - 45) / 2;
@@ -6,19 +6,16 @@ const larguraProduto = (width - 45) / 2;
 export const styles = StyleSheet.create({
   container: { 
     flex: 1, 
-    backgroundColor: '#fff', 
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0 
+    paddingTop: Platform.OS === 'android' ? 40 : 0 
   },
   header: { 
     paddingHorizontal: 20, 
-    paddingVertical: 12, 
-    backgroundColor: '#fff' 
+    paddingVertical: 12 
   },
   logo: { 
     fontSize: 24, 
     fontWeight: '900', 
-    letterSpacing: 3, 
-    color: '#000' 
+    letterSpacing: 3 
   },
   categoriasContainer: {
     flexDirection: 'row',
@@ -32,23 +29,18 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 25,
-    backgroundColor: '#fff',
     marginRight: 10,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: '#e0e0e0',
   },
   categoriaBotaoAtivo: { 
-    backgroundColor: '#1a1d20', 
-    borderColor: '#1a1d20' 
+    borderWidth: 0 
   },
   categoriaTexto: { 
     fontSize: 14, 
-    color: '#444', 
     fontWeight: '500' 
   },
   categoriaTextoAtivo: { 
-    color: '#fff', 
     fontWeight: '600' 
   },
   containerCarrossel: { 
@@ -62,7 +54,6 @@ export const styles = StyleSheet.create({
     flex: 1, 
     borderRadius: 16, 
     overflow: 'hidden', 
-    backgroundColor: '#eee', 
     marginHorizontal: 5 
   },
   imagemBanner: { 
@@ -84,19 +75,19 @@ export const styles = StyleSheet.create({
   secaoTitulo: { 
     fontSize: 20, 
     fontWeight: '700', 
-    color: '#1a1d20', 
     marginLeft: 16, 
     marginBottom: 15 
   },
   produtoCard: { 
     width: larguraProduto, 
-    marginBottom: 25 
+    marginBottom: 25,
+    borderRadius: 12,
+    padding: 8
   },
   produtoImagemContainer: { 
     width: '100%', 
     height: 240, 
     borderRadius: 12, 
-    backgroundColor: '#f5f5f5', 
     overflow: 'hidden', 
     marginBottom: 8 
   },
@@ -112,17 +103,18 @@ export const styles = StyleSheet.create({
     borderRadius: 16, 
     justifyContent: 'center', 
     alignItems: 'center', 
-    elevation: 3 
+    elevation: 3,
+    position: 'absolute',
+    top: 5,
+    right: 5
   },
   produtoNome: { 
     fontSize: 14, 
-    color: '#333', 
     marginBottom: 4 
   },
   produtoPreco: { 
     fontSize: 15, 
-    fontWeight: '700', 
-    color: '#000' 
+    fontWeight: '700' 
   }
 });
 

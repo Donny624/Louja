@@ -1,31 +1,26 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Text, View, TouchableOpacity, FlatList, 
-  Image, StatusBar, Dimensions 
-} from 'react-native';
+import { Text, View, TouchableOpacity, FlatList, Image, StatusBar, Dimensions, TextInput } from 'react-native';
 import Carousel from 'react-native-reanimated-carousel';
+import { useTheme } from '../context/ThemeContext';
 import productService, { Produto } from '../services/productService'; 
 import styles from '../styles/TelaHome.styles';
-import TelaEditarProduto from './TelaEditarProduto';
+import IconeLua from '../assets/lua.png';
+import IconeSol from '../assets/sol.png';
 
 const { width: LARGURA_TELA } = Dimensions.get('window');
-const CATEGORIAS = ['Novidades', 'Tops', 'Biquinis', 'Maiôs', 'Shorts'];
-
-interface TelaHomeProps {
-  aoSelecionarProduto: (produto: Produto) => void;
-  isAdmin: boolean;
-}
+const CATEGORIAS = ['Novidades', 'Vestidos', 'Blusas & Tops', 'Jeans', 'Acessórios'];
 
 const BANNERS_DESTAQUE = [
   { id: 'b1', imagem: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800', titulo: 'Coleção Inverno' },
-  { id: 'b2', imagem: 'https://images.unsplash.com/photo-1479064555552-3ef4979f8908?w=800', titulo: 'Até 50% OFF em Ropas Sociais' },
-  { id: 'b3', imagem: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=800', titulo: 'Novidades da Semana' },
+  { id: 'b2', imagem: 'https://images.unsplash.com/photo-1479064555552-3ef4979f8908?w=800', titulo: 'Até 50% OFF' },
+  { id: 'b3', imagem: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=800', titulo: 'Novidades' },
 ];
 
-export default function TelaHome({ aoSelecionarProduto, isAdmin }: TelaHomeProps) {
+export default function TelaHome({ aoSelecionarProduto }: any) {
+  const { colors, theme, toggleTheme } = useTheme();
   const [todosProdutos, setTodosProdutos] = useState<Produto[]>([]);
   const [categoriaAtiva, setCategoriaAtiva] = useState('Novidades');
-  const [produtoEmEdicao, setProdutoEmEdicao] = useState<Produto | null>(null);
+  const [termoBusca, setTermoBusca] = useState('');
 
   const carregarProdutos = async () => {
     try {
@@ -36,99 +31,91 @@ export default function TelaHome({ aoSelecionarProduto, isAdmin }: TelaHomeProps
     }
   };
 
-  useEffect(() => {
-    carregarProdutos();
-  }, []);
+  useEffect(() => { carregarProdutos(); }, []);
 
   const produtosFiltrados = todosProdutos.filter(p => {
-    return categoriaAtiva === 'Novidades' || p.categoria === categoriaAtiva;
+    const categoriaMatch = categoriaAtiva === 'Novidades' || p.categoria === categoriaAtiva;
+    const buscaMatch = p.nome.toLowerCase().includes(termoBusca.toLowerCase());
+    return categoriaMatch && buscaMatch;
   });
 
-  if (produtoEmEdicao !== null) {
-    return (
-      <TelaEditarProduto 
-        produto={produtoEmEdicao}
-        aoVoltar={() => setProdutoEmEdicao(null)}
-        aoSalvar={() => {
-          setProdutoEmEdicao(null);
-          carregarProdutos();
-        }}
-      />
-    );
-  }
-
-  const renderHeaderComponent = () => (
-    <View>
-      <View style={styles.containerCarrossel}>
-        <Carousel
-          loop
-          width={LARGURA_TELA}
-          height={170}
-          autoPlay={true}
-          data={BANNERS_DESTAQUE}
-          renderItem={({ item }) => (
-            <View style={styles.cardBanner}>
-              <Image source={{ uri: item.imagem }} style={styles.imagemBanner} />
-              <View style={styles.mascaraBanner}>
-                <Text style={styles.tituloBanner}>{item.titulo}</Text>
-              </View>
-            </View>
-          )}
-        />
-      </View>
-
-      <Text style={[styles.secaoTitulo, { marginTop: 10 }]}>Categorias</Text>
-      <View style={styles.categoriasContainer}>
-        {CATEGORIAS.map((cat) => (
-          <TouchableOpacity 
-            key={cat} 
-            onPress={() => setCategoriaAtiva(cat)} 
-            style={[styles.categoriaBotao, categoriaAtiva === cat && styles.categoriaBotaoAtivo]}
-          >
-            <Text style={[styles.categoriaTexto, categoriaAtiva === cat && styles.categoriaTextoAtivo]}>
-              {cat}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </View>
-    </View>
-  );
-
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="#fff" />
-      <View style={styles.header}>
-        <Text style={styles.logo}>FilFil</Text>
-      </View>
-
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <StatusBar barStyle={theme === 'light' ? 'dark-content' : 'light-content'} />
+      
       <FlatList
         data={produtosFiltrados}
         keyExtractor={(item) => item.id.toString()}
         numColumns={2}
-        ListHeaderComponent={renderHeaderComponent}
+        contentContainerStyle={{ paddingTop: 20 }}
         columnWrapperStyle={{ justifyContent: 'space-between', paddingHorizontal: 16 }}
-        renderItem={({ item }) => {
-          if (!item) return null;
-          
-          return (
-            <TouchableOpacity style={styles.produtoCard} onPress={() => aoSelecionarProduto(item)}>
-              <View style={styles.produtoImagemContainer}>
-                <Image source={{ uri: item.imagem }} style={styles.produtoImagem} />
-                {isAdmin && (
-                  <View style={{ position: 'absolute', top: 8, right: 8, zIndex: 999 }}>
-                    <TouchableOpacity style={styles.botaoAcaoAdmin} onPress={() => setProdutoEmEdicao(item)}>
-                      <Text style={{ fontSize: 14 }}>✏️</Text>
-                    </TouchableOpacity>
+        ListHeaderComponent={() => (
+          <View>
+            <View style={{ 
+              flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', 
+              paddingHorizontal: 20, marginTop: 40, marginBottom: 10 
+            }}>
+              <Text style={{ fontSize: 28, fontWeight: 'bold', color: colors.text }}>FilFil</Text>
+              <TouchableOpacity onPress={toggleTheme} style={{ padding: 5 }}>
+                <Image 
+                  source={theme === 'light' ? IconeLua : IconeSol} 
+                  style={{ width: 24, height: 24, resizeMode: 'contain' }} 
+                />
+              </TouchableOpacity>
+            </View>
+
+            <TextInput 
+              style={{ backgroundColor: colors.tabBar, color: colors.text, marginHorizontal: 16, marginTop: 10, padding: 12, borderRadius: 20, borderWidth: 1, borderColor: colors.text + '20' }}
+              placeholder="Buscar produto..."
+              placeholderTextColor={colors.text + '80'}
+              value={termoBusca}
+              onChangeText={setTermoBusca}
+            />
+
+            <View style={styles.containerCarrossel}>
+              <Carousel
+                loop width={LARGURA_TELA} height={170} autoPlay={true}
+                data={BANNERS_DESTAQUE}
+                renderItem={({ item }) => (
+                  <View style={styles.cardBanner}>
+                    <Image source={{ uri: item.imagem }} style={styles.imagemBanner} />
+                    <View style={styles.mascaraBanner}>
+                      <Text style={styles.tituloBanner}>{item.titulo}</Text>
+                    </View>
                   </View>
                 )}
-              </View>
-              <Text style={styles.produtoNome} numberOfLines={1}>{item.nome}</Text>
-              <Text style={styles.produtoPreco}>
-                R$ {typeof item.preco === 'number' ? item.preco.toFixed(2) : '0.00'}
-              </Text>
-            </TouchableOpacity>
-          );
-        }}
+              />
+            </View>
+
+            <Text style={[styles.secaoTitulo, { marginTop: 10, color: colors.text }]}>Categorias</Text>
+            <View style={styles.categoriasContainer}>
+              {CATEGORIAS.map((cat) => (
+                <TouchableOpacity 
+                  key={cat} 
+                  onPress={() => setCategoriaAtiva(cat)} 
+                  style={[styles.categoriaBotao, { backgroundColor: categoriaAtiva === cat ? colors.tabActive : colors.tabBar, borderColor: categoriaAtiva === cat ? colors.tabActive : colors.text + '20' }]}
+                >
+                  <Text style={{ color: categoriaAtiva === cat ? colors.background : colors.text }}>{cat}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </View>
+        )}
+        renderItem={({ item }) => (
+          <TouchableOpacity 
+            style={[styles.produtoCard, { backgroundColor: colors.tabBar }]} 
+            onPress={() => aoSelecionarProduto(item)}
+            activeOpacity={0.8}
+          >
+            <View style={styles.produtoImagemContainer}>
+              <Image source={{ uri: item.imagem }} style={styles.produtoImagem} />
+            </View>
+            <Text style={[styles.produtoNome, { color: colors.text }]} numberOfLines={1}>{item.nome}</Text>
+            <Text style={[styles.produtoPreco, { color: colors.text }]}>
+              R$ {typeof item.preco === 'number' ? item.preco.toFixed(2) : '0.00'}
+            </Text>
+          </TouchableOpacity>
+        )}
       />
     </View>
   );

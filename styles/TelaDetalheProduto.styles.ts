@@ -1,17 +1,12 @@
 import { StyleSheet } from 'react-native';
 
 export default StyleSheet.create({
-  container: { 
-    flex: 1, 
-    backgroundColor: '#fff' 
-  },
+  container: { flex: 1 },
   headerNav: { 
     height: 50, 
     justifyContent: 'center', 
     paddingHorizontal: 20, 
-    backgroundColor: '#fff', 
     borderBottomWidth: 1, 
-    borderColor: '#eee', 
     zIndex: 10 
   },
   botaoVoltar: { 
@@ -19,16 +14,14 @@ export default StyleSheet.create({
   },
   textoBotaoVoltar: { 
     fontSize: 16, 
-    fontWeight: '600', 
-    color: '#1a1d20' 
+    fontWeight: '600' 
   },
   scrollContent: { 
-    paddingBottom: 100 
+    paddingBottom: 120 
   },
   containerImagem: { 
     width: '100%', 
-    height: 450, 
-    backgroundColor: '#f5f5f5' 
+    height: 450 
   },
   imagem: { 
     width: '100%', 
@@ -40,20 +33,17 @@ export default StyleSheet.create({
   nome: { 
     fontSize: 22, 
     fontWeight: '700', 
-    color: '#1a1d20', 
     lineHeight: 28, 
     marginBottom: 8 
   },
   preco: { 
     fontSize: 20, 
     fontWeight: '800', 
-    color: '#1a1d20', 
     marginBottom: 25 
   },
   subtitulo: { 
     fontSize: 14, 
     fontWeight: '700', 
-    color: '#1a1d20', 
     textTransform: 'uppercase', 
     letterSpacing: 1, 
     marginBottom: 10, 
@@ -61,7 +51,6 @@ export default StyleSheet.create({
   },
   descricao: { 
     fontSize: 14, 
-    color: '#666', 
     lineHeight: 22, 
     marginBottom: 25 
   },
@@ -75,44 +64,28 @@ export default StyleSheet.create({
     height: 46, 
     borderRadius: 8, 
     borderWidth: 1, 
-    borderColor: '#ddd', 
     justifyContent: 'center', 
-    alignItems: 'center', 
-    backgroundColor: '#fff' 
-  },
-  botaoTamanhoAtivo: { 
-    backgroundColor: '#1a1d20', 
-    borderColor: '#1a1d20' 
+    alignItems: 'center' 
   },
   textoTamanho: { 
     fontSize: 14, 
-    fontWeight: '600', 
-    color: '#1a1d20' 
-  },
-  textoTamanhoAtivo: { 
-    color: '#fff' 
+    fontWeight: '600' 
   },
   containerBotaoFixo: { 
     position: 'absolute', 
-    bottom: 0, 
-    left: 0, 
+    bottom: 0, left: 0, 
     right: 0, 
-    backgroundColor: '#fff', 
     padding: 20, 
-    borderTopWidth: 1, 
-    borderColor: '#eee' 
+    borderTopWidth: 1 
   },
   botaoComprar: { 
-    backgroundColor: '#1a1d20', 
     borderRadius: 12, 
     height: 54, 
     justifyContent: 'center', 
     alignItems: 'center', 
     elevation: 2, 
-    shadowColor: '#000', 
     shadowOpacity: 0.1, 
-    shadowRadius: 4, 
-    shadowOffset: { width: 0, height: 2 } 
+    shadowRadius: 4 
   },
   botaoComprarAdicionado: { 
     backgroundColor: '#28a745' 
@@ -120,6 +93,5 @@ export default StyleSheet.create({
   textoBotaoComprar: { 
     color: '#fff', 
     fontSize: 16, 
-    fontWeight: '700' 
-  }
+    fontWeight: '700' }
 });

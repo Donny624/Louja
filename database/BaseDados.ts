@@ -35,6 +35,26 @@ export const inicializarBanco = () => {
     );
   `);
 
+  db.execSync(`
+  CREATE TABLE IF NOT EXISTS pedidos (
+    id TEXT PRIMARY KEY NOT NULL,
+    usuario_email TEXT NOT NULL,
+    valor_total REAL NOT NULL,
+    data TEXT NOT NULL
+  );
+`);
+
+db.execSync(`
+  CREATE TABLE IF NOT EXISTS itens_pedido (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    pedido_id TEXT NOT NULL,
+    produto_nome TEXT NOT NULL,
+    preco REAL NOT NULL,
+    quantidade INTEGER NOT NULL,
+    FOREIGN KEY (pedido_id) REFERENCES pedidos(id)
+  );
+`);
+
   try {
     const colunas = db.getAllSync<{ name: string }>('PRAGMA table_info(carrinho)');
     if (!colunas.some(col => col.name === 'usuario_email')) {

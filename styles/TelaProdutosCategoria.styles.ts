@@ -6,7 +6,6 @@ const larguraProduto = (width - 45) / 2;
 export default StyleSheet.create({
   container: { 
     flex: 1, 
-    backgroundColor: '#fff', 
     paddingTop: 50 
   },
   headerInterno: { 
@@ -15,7 +14,6 @@ export default StyleSheet.create({
     paddingHorizontal: 16, 
     paddingBottom: 15, 
     borderBottomWidth: 1, 
-    borderColor: '#f5f5f5', 
     marginBottom: 15 
   },
   botaoVoltar: { 
@@ -23,13 +21,11 @@ export default StyleSheet.create({
   },
   setaVoltar: { 
     fontSize: 26, 
-    color: '#000', 
     fontWeight: 'bold' 
   },
   tituloCategoria: { 
     fontSize: 18, 
     fontWeight: '700', 
-    color: '#1a1d20', 
     flex: 1 
   },
   gradeContainer: { 
@@ -41,13 +37,14 @@ export default StyleSheet.create({
   },
   produtoCard: { 
     width: larguraProduto, 
-    marginBottom: 25 
+    marginBottom: 25,
+    borderRadius: 12,
+    padding: 8
   },
   produtoImagemContainer: { 
     width: '100%', 
     height: 240, 
     borderRadius: 12, 
-    backgroundColor: '#f5f5f5', 
     overflow: 'hidden', 
     marginBottom: 8, 
     position: 'relative' 
@@ -67,7 +64,6 @@ export default StyleSheet.create({
     elevation: 10 
   },
   botaoAcaoAdmin: {
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
     width: 32, 
     height: 32, 
     borderRadius: 16,
@@ -81,12 +77,10 @@ export default StyleSheet.create({
   produtoNome: { 
     fontSize: 14, 
     fontWeight: '400', 
-    color: '#333', 
     marginBottom: 4 
   },
   produtoPreco: { 
     fontSize: 15, 
-    fontWeight: '700', 
-    color: '#000' 
+    fontWeight: '700' 
   }
 });

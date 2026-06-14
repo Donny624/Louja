@@ -2,12 +2,14 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View, TextInput, Alert, TouchableOpacity } from 'react-native';
 import AppButton from '../components/AppButton';
 import authService from './authService';
+import { useTheme } from '../context/ThemeContext';
 
 interface AuthProps {
   aoLogarSucesso: (email: string, isAdmin: boolean, nome: string) => void;
 }
 
 export default function Auth({ aoLogarSucesso }: AuthProps) {
+  const { colors } = useTheme();
   const [modoLogin, setModoLogin] = useState(true);
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
@@ -57,23 +59,32 @@ export default function Auth({ aoLogarSucesso }: AuthProps) {
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.logo}>FilFil</Text>
-      <Text style={styles.titulo}>{modoLogin ? 'Acesse sua Conta' : 'Crie sua Conta'}</Text>
-      <Text style={styles.subtitulo}>
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <Text style={[styles.logo, { color: colors.text }]}>FilFil</Text>
+      <Text style={[styles.titulo, { color: colors.text }]}>
+        {modoLogin ? 'Acesse sua Conta' : 'Crie sua Conta'}
+      </Text>
+      <Text style={[styles.subtitulo, { color: colors.text + '90' }]}>
         {modoLogin ? 'Acompanhe seus pedidos e novidades.' : 'Cadastre-se para acumular cupons.'}
       </Text>
 
       {!modoLogin && (
         <>
-          <Text style={styles.label}>Seu Nome</Text>
-          <TextInput style={styles.input} placeholder="Ex: Maria Silva" value={nome} onChangeText={setNome} />
+          <Text style={[styles.label, { color: colors.text }]}>Seu Nome</Text>
+          <TextInput 
+            style={[styles.input, { backgroundColor: colors.tabBar, borderColor: colors.text + '30', color: colors.text }]} 
+            placeholderTextColor={colors.text + '70'}
+            placeholder="Ex: Maria Silva" 
+            value={nome} 
+            onChangeText={setNome} 
+          />
         </>
       )}
 
-      <Text style={styles.label}>E-mail</Text>
+      <Text style={[styles.label, { color: colors.text }]}>E-mail</Text>
       <TextInput 
-        style={styles.input} 
+        style={[styles.input, { backgroundColor: colors.tabBar, borderColor: colors.text + '30', color: colors.text }]} 
+        placeholderTextColor={colors.text + '70'}
         placeholder="seu-email@exemplo.com" 
         value={email} 
         onChangeText={setEmail}
@@ -82,9 +93,10 @@ export default function Auth({ aoLogarSucesso }: AuthProps) {
         autoCorrect={false}
       />
 
-      <Text style={styles.label}>Senha</Text>
+      <Text style={[styles.label, { color: colors.text }]}>Senha</Text>
       <TextInput 
-        style={styles.input} 
+        style={[styles.input, { backgroundColor: colors.tabBar, borderColor: colors.text + '30', color: colors.text }]} 
+        placeholderTextColor={colors.text + '70'}
         placeholder="••••••••" 
         value={senha} 
         onChangeText={setSenha}
@@ -96,7 +108,7 @@ export default function Auth({ aoLogarSucesso }: AuthProps) {
       <View style={styles.botoesContainer}>
         <AppButton title={modoLogin ? 'Entrar' : 'Cadastrar'} onPress={lidarComAcao} loading={carregando} />
         <TouchableOpacity style={styles.switchBotao} onPress={() => setModoLogin(!modoLogin)}>
-          <Text style={styles.switchTexto}>
+          <Text style={[styles.switchTexto, { color: colors.text }]}>
             {modoLogin ? 'Não tem conta? Cadastre-se aqui' : 'Já tem uma conta? Entre por aqui'}
           </Text>
         </TouchableOpacity>
@@ -108,7 +120,6 @@ export default function Auth({ aoLogarSucesso }: AuthProps) {
 const styles = StyleSheet.create({
   container: { 
     flex: 1, 
-    backgroundColor: '#fff', 
     padding: 24, 
     justifyContent: 'center' 
   },
@@ -116,20 +127,17 @@ const styles = StyleSheet.create({
     fontSize: 26, 
     fontWeight: '900', 
     textAlign: 'center', 
-    color: '#1a1d20', 
     letterSpacing: 4, 
     marginBottom: 10 
   },
   titulo: { 
     fontSize: 18, 
     fontWeight: '700', 
-    color: '#444', 
     textAlign: 'center', 
     marginBottom: 6 
   },
   subtitulo: { 
     fontSize: 13, 
-    color: '#777', 
     textAlign: 'center', 
     marginBottom: 40, 
     paddingHorizontal: 20 
@@ -137,18 +145,14 @@ const styles = StyleSheet.create({
   label: { 
     fontSize: 14, 
     fontWeight: '600', 
-    color: '#1a1d20', 
     marginBottom: 6 
   },
   input: { 
-    backgroundColor: '#f8f9fa', 
     borderWidth: 1, 
-    borderColor: '#eaeaea', 
     borderRadius: 8, 
     padding: 12, 
     marginBottom: 20, 
     fontSize: 15, 
-    color: '#000' 
   },
   botoesContainer: { 
     marginTop: 10, 
@@ -159,7 +163,6 @@ const styles = StyleSheet.create({
     paddingVertical: 10 
   },
   switchTexto: { 
-    color: '#000', 
     fontSize: 14, 
     fontWeight: '600', 
     textDecorationLine: 'underline' 

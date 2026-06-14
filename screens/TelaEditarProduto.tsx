@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, View, TouchableOpacity, Alert, ScrollView } from 'react-native';
+import { Text, View, TouchableOpacity, Alert, ScrollView } from 'react-native';
 import productService, { Produto } from '../services/productService';
 import AppTextInput from '../components/AppTextInput';
 import styles from '../styles/TelaEditarProduto.styles';
+import { useTheme } from '../context/ThemeContext';
 
 interface TelaEditarProdutoProps {
   produto: Produto;
@@ -11,6 +12,7 @@ interface TelaEditarProdutoProps {
 }
 
 export default function TelaEditarProduto({ produto, aoSalvar, aoVoltar }: TelaEditarProdutoProps) {
+  const { colors } = useTheme();
   const [nome, setNome] = useState(produto.nome);
   const [preco, setPreco] = useState(produto.preco.toString());
   const [categoria, setCategoria] = useState(produto.categoria);
@@ -35,18 +37,18 @@ export default function TelaEditarProduto({ produto, aoSalvar, aoVoltar }: TelaE
       imagem
     });
 
-    Alert.alert('Sucesso', 'Produto atualizado com sucesso! ✨', [
+    Alert.alert('Sucesso', 'Produto updated com sucesso!', [
       { text: 'OK', onPress: aoSalvar }
     ]);
   };
 
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <View style={[styles.header, { borderColor: colors.tabBar }]}>
         <TouchableOpacity onPress={aoVoltar} style={styles.botaoVoltar}>
-          <Text style={styles.setaVoltar}>←</Text>
+          <Text style={[styles.setaVoltar, { color: colors.text }]}>←</Text>
         </TouchableOpacity>
-        <Text style={styles.tituloHeader}>Editar Produto</Text>
+        <Text style={[styles.tituloHeader, { color: colors.text }]}>Editar Produto</Text>
       </View>
 
       <ScrollView contentContainerStyle={styles.formulario} showsVerticalScrollIndicator={false}>
@@ -54,7 +56,7 @@ export default function TelaEditarProduto({ produto, aoSalvar, aoVoltar }: TelaE
           label="Nome do Produto" 
           value={nome} 
           onChangeText={setNome} 
-          placeholder="Ex: Vestido Midi" 
+          placeholder="Ex: Vestido Floral" 
         />
 
         <AppTextInput 
@@ -80,8 +82,12 @@ export default function TelaEditarProduto({ produto, aoSalvar, aoVoltar }: TelaE
           multiline={true}
         />
 
-        <TouchableOpacity style={styles.botaoSalvar} activeOpacity={0.8} onPress={lidarComGuardar}>
-          <Text style={styles.textoBotao}>Guardar Alterações</Text>
+        <TouchableOpacity 
+          style={[styles.botaoSalvar, { backgroundColor: colors.text }]} 
+          activeOpacity={0.8} 
+          onPress={lidarComGuardar}
+        >
+          <Text style={[styles.textoBotao, { color: colors.background }]}>Guardar Alterações</Text>
         </TouchableOpacity>
       </ScrollView>
     </View>

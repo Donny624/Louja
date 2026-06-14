@@ -5,6 +5,7 @@ import {
   StyleSheet,
   Text,
 } from 'react-native';
+import { useTheme } from '../context/ThemeContext';
 
 interface AppButtonProps {
   title: string;
@@ -21,6 +22,7 @@ export default function AppButton({
   loading = false,
   variant = 'primary',
 }: AppButtonProps) {
+  const { colors } = useTheme();
   const isOutline = variant === 'outline';
 
   return (
@@ -31,15 +33,20 @@ export default function AppButton({
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
-        isOutline ? styles.outline : styles.primary,
+        isOutline 
+          ? { backgroundColor: 'transparent', borderWidth: 1.5, borderColor: colors.text }
+          : { backgroundColor: colors.text },
         (pressed && !disabled && !loading) ? styles.pressed : null,
         (disabled || loading) ? styles.disabled : null,
       ]}
     >
       {loading ? (
-        <ActivityIndicator color={isOutline ? '#000000' : '#FFFFFF'} />
+        <ActivityIndicator color={isOutline ? colors.text : colors.background} />
       ) : (
-        <Text style={[styles.text, isOutline ? styles.textOutline : styles.textPrimary]}>
+        <Text style={[
+          styles.text, 
+          isOutline ? { color: colors.text } : { color: colors.background }
+        ]}>
           {title}
         </Text>
       )}
@@ -56,31 +63,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     marginVertical: 8,
   },
-  primary: {
-    backgroundColor: '#1a1d20',
-  },
-  outline: {
-    backgroundColor: 'transparent',
-    borderWidth: 1.5,
-    borderColor: '#1a1d20',
-  },
   pressed: {
     opacity: 0.75,
   },
   disabled: {
     opacity: 0.4,
-    backgroundColor: '#cccccc',
-    borderColor: '#cccccc',
+    backgroundColor: '#777777',
+    borderColor: '#777777',
   },
   text: {
     fontSize: 15,
     fontWeight: '700',
     letterSpacing: 1,
-  },
-  textPrimary: {
-    color: '#FFFFFF',
-  },
-  textOutline: {
-    color: '#1a1d20',
   },
 });
